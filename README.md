@@ -13,15 +13,13 @@ Created by [Abhrankan Chakrabarti](https://github.com/Abhrankan-Chakrabarti), th
 
 ---
 
-## Recent Update – v0.9.0
+## Recent Update – v0.9.1
 
-🧮 **Persistent interactive mode**
+🧹 **Code Quality & Differential Verification**
 
-- When `diffsquare` is run without any flags or piped input, it now enters a continuous **interactive loop**.
-- After each factorization, it prompts again for a new modulus.
-- To exit the loop, the user can type `exit` or `quit`.
-- Designed for **exploratory usage**, teaching, and manual testing.
-- Fully compatible with all previous interactive features.
+- Resolved all Clippy warnings (`0` warnings under `cargo clippy -- -D warnings`).
+- Cross-validated factorization accuracy against SymPy across primes, squares, random odd composites, and 128-bit/256-bit close-factor semiprimes (`0` mismatches).
+- Continues to include **v0.9.0** persistent interactive mode (`exit` / `quit` loop when run without flags or piped input).
 
 ---
 
