@@ -1,5 +1,4 @@
 use anyhow::{anyhow, Result};
-use atty;
 use clap::{ArgAction, Parser};
 use diffsquare::factor::difference_of_squares;
 use indicatif::{ProgressBar, ProgressStyle};
@@ -164,7 +163,7 @@ fn factor_and_print(
     if let Some((p, q, iterations)) = result {
         if args.csv {
             let out = format!("{},{},{},{},{}", n, p, q, iterations, duration.as_millis());
-            println!("{}", &out);
+            println!("{}", out);
             write_if_needed(&out)?;
         } else if args.json {
             let result = JsonResult {
@@ -175,22 +174,22 @@ fn factor_and_print(
                 time_ms: duration.as_millis(),
             };
             let out = serde_json::to_string_pretty(&result)?;
-            println!("{}", &out);
+            println!("{}", out);
             write_if_needed(&out)?;
         } else if args.time_only {
             let out = duration.as_millis().to_string();
-            println!("{}", &out);
+            println!("{}", out);
             write_if_needed(&out)?;
         } else if args.quiet {
             let out = format!("{} {}", p, q);
-            println!("{}", &out);
+            println!("{}", out);
             write_if_needed(&out)?;
         } else {
             let out = format!(
                 "\n✅ Factors of {}:\n\np = {}\nq = {}\n⏱️  Execution time: {:?}",
                 n, p, q, duration
             );
-            println!("{}", &out);
+            println!("{}", out);
             write_if_needed(&out)?;
         }
     } else {
@@ -204,7 +203,7 @@ fn factor_and_print(
         } else {
             format!("❌ Failed to factor {} (timeout or failure).", n)
         };
-        eprintln!("{}", &err);
+        eprintln!("{}", err);
         write_if_needed(&err)?;
     }
 

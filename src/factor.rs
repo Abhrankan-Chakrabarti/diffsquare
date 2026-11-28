@@ -30,7 +30,7 @@ pub fn verbose(iteration: &Integer, p: &Integer, q: &Integer, prec: u64) {
 }
 
 pub fn factor(a: &Integer, x: &Integer, p: Integer, q: Integer) -> (Integer, Integer) {
-    return ((a - x) / p, (a + x) / q);
+    ((a - x) / p, (a + x) / q)
 }
 
 /// Attempts to factor the given number `n` using Fermat’s Difference of Squares method.
