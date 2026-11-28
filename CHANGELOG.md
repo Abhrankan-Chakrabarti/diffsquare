@@ -1,3 +1,14 @@
+## \[v0.9.1] - 28-11-2026
+
+### Changed
+
+- 🧹 **Clippy & Code Quality**
+  - Removed needless `return` in `factor::factor`, redundant `use atty;` import, and unnecessary `&` borrows in formatting macros (`0` warnings under `cargo clippy -- -D warnings`).
+- 🧪 **Verification**
+  - Verified differential factorization accuracy against SymPy across primes, squares, random odd composites, and 128-bit/256-bit close-factor semiprimes.
+
+---
+
 ## \[v0.9.0] - 29-06-2025
 
 ### Added
