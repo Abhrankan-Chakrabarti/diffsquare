@@ -52,6 +52,13 @@ pub fn difference_of_squares(
     prec: u64,
     quiet: bool,
 ) -> Option<(Integer, Integer)> {
+    // n = a^2 - x^2 = (a - x)(a + x). When n is even both factors have the same parity, so
+    // both are even and 4 divides n. A number that is 2 (mod 4) therefore has no
+    // representation at all, and the search below would only run to the end of its range.
+    if n % Integer::const_from_unsigned(4) == Integer::TWO {
+        return None;
+    }
+
     let mut a: Integer = sqrt_ceil(n);
     let print_interval: Integer = Integer::const_from_unsigned(1_000_000);
 

@@ -13,12 +13,13 @@ Created by [Abhrankan Chakrabarti](https://github.com/Abhrankan-Chakrabarti), th
 
 ---
 
-## Recent Update – v0.9.1
+## Recent Update – v0.9.2
 
-🧹 **Code Quality & Differential Verification**
+⏱️ **Inputs that can never factor no longer search for hours**
 
-- Resolved all Clippy warnings (`0` warnings under `cargo clippy -- -D warnings`).
-- Cross-validated factorization accuracy against SymPy across primes, squares, random odd composites, and 128-bit/256-bit close-factor semiprimes (`0` mismatches).
+- Numbers congruent to 2 (mod 4) cannot be written as a difference of two squares, so they are now rejected immediately.
+- Clippy is clean on every target (`cargo clippy --all-targets -- -D warnings`), including the tests.
+- Cross-validated against SymPy (balanced semiprimes up to 256 bits, perfect squares, multiples of 4, hex and scientific-notation input, timeouts, parallel batch mode): `0` mismatches.
 - Continues to include **v0.9.0** persistent interactive mode (`exit` / `quit` loop when run without flags or piped input).
 
 ---
@@ -144,6 +145,15 @@ diffsquare --input numbers.txt --csv --output results.csv
 | `-v`  | `--version`   | Show version                                                                              |
 
 ---
+
+### When a factorization will not finish
+
+Fermat's method is fast only when the two factors are close together. Otherwise it needs on the order of *n*/2 iterations:
+
+- A **prime**, or any number whose only factor pair is far apart, runs until the search range is exhausted. Measured at roughly 20 million iterations per second on one Linux x86-64 machine, a 32-bit prime takes about a minute and a 40-bit prime several hours; a 64-bit prime is not practical.
+- Always pass `--timeout N` (milliseconds) when the input might be prime or unbalanced.
+- Numbers congruent to 2 (mod 4) can never factor this way and are reported as failures immediately.
+- In batch mode (`--stdin` / `--input`) with more than one thread, results are printed as they finish, so their order can differ from the input order. `--quiet` output does not include the modulus; use `--json` or `--csv` (both do), or `--threads 1`.
 
 ## Tags
 

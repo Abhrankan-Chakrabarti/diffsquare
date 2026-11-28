@@ -1,3 +1,20 @@
+## \[v0.9.2] - 28-11-2026
+
+### Fixed
+
+- ⏱️ **Inputs congruent to 2 (mod 4) no longer search for hours.** Such a number cannot be written as a difference of two squares, so it is now rejected immediately instead of running about *n* iterations before giving up.
+- 🧹 **Clippy is clean on every target** (`cargo clippy --all-targets -- -D warnings`), including `tests/legendre.rs`.
+
+### Added
+
+- 🧪 Tests: the 2 (mod 4) rejection, large multiples of 4, and an exhaustive check of every `n` below 3000 against a sieve (odd composites and multiples of 4 must factor; primes, 2 (mod 4) and 1 must not).
+
+### Documentation
+
+- Documented when a factorization will not finish (primes and numbers with only distant factor pairs; use `--timeout`) and that parallel batch output is in completion order, not input order.
+
+---
+
 ## \[v0.9.1] - 28-11-2026
 
 ### Changed
